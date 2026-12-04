@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: nail-studio
+    runtime: node
+    plan: starter            # paid plan: needed so photos & bookings are kept (persistent disk)
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_PASSWORD  # Render will ask you to type this when you deploy
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATA_DIR
+        value: /var/data
+      - key: NODE_VERSION
+        value: 20
+    disk:
+      name: studio-data
+      mountPath: /var/data
+      sizeGB: 1
